@@ -1,4 +1,10 @@
+<img src="dist/icons/bull-loop.png" width="84" alt="Meme Street bull">
+
 # Meme Street
+
+[Website](https://memestreet.cc) · [@memestreetcc on X](https://x.com/memestreetcc)
+
+**Market factory on Elysium** · [0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D](https://elysium.kinetiq.xyz/address/0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D?tab=contract)
 
 Meme Street is a lending app on Elysium. Suppliers deposit HYPE or KNTQ into individual pools. Borrowers pledge the memecoin accepted by a pool and draw its lending asset. Each pair keeps its own cash, collateral and debt. A HYPE deposit in the LiquidV market funds HYPE loans in that market.
 

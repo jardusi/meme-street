@@ -1,0 +1,89 @@
+[
+  {
+    "symbol": "MONTRA",
+    "address": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+    "quote": {
+      "symbol": "KNTQ",
+      "address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0"
+    },
+    "poolId": "0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d",
+    "launchTx": "0xb86e68fa4a722f6fb93ee095e439926223ad92912e428be5581642744a02f080",
+    "publish": false,
+    "publishNative": true,
+    "directions": [
+      "direct"
+    ],
+    "minActiveLiquidity": "9068032259577516632489332"
+  },
+  {
+    "symbol": "LiquidV",
+    "address": "0xd12609ddb1cd18280c7c14fb2cb5091cfea37f2d",
+    "quote": {
+      "symbol": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000"
+    },
+    "poolId": "0xf8fd4b7062bba1c01d8d981e982cc80a8598a787280ce0c4ef08fee659a5217a",
+    "launchTx": "0x0ec01ab6d7c86da5b1e4c06dd3556ff9e1a5ea46f57016f6ad587c172f728ab8",
+    "publish": false,
+    "publishNative": true,
+    "directions": [
+      "direct"
+    ],
+    "minActiveLiquidity": "110352463687909226811878"
+  },
+  {
+    "symbol": "LONGCAT",
+    "address": "0xbb5629257e6a28fe3dbd8f9eb032129fe238d7b6",
+    "quote": {
+      "symbol": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000"
+    },
+    "poolId": "0xea5ce625c5dc4d657755d526ca8ef16936ca1ba13d60cfe653c38048631f35f7",
+    "launchTx": "0x99de01a64dce70ce1ea64dcdbd4c260e07289082aebe5e65cd20c2ff3a1f36b2",
+    "publish": false
+  },
+  {
+    "symbol": "UNSEEN",
+    "address": "0x6d1523348ad84210ee51d08676618ff5dd2b2819",
+    "quote": {
+      "symbol": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000"
+    },
+    "poolId": "0xc405f5a1878e005804ee20b3b0007860aefb552f58cb54b056ecbb8c39ca6d89",
+    "launchTx": "0xe32cf2142042eb9abaf7dc423256e30e03468f93a6085c878509c559dace719b",
+    "publish": false
+  },
+  {
+    "symbol": "YTR",
+    "address": "0x5ebd8efb0ff0387702365ec0baccda20621f54eb",
+    "quote": {
+      "symbol": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000"
+    },
+    "poolId": "0xee608adaff92fff7334dcdabbcfbd0218f617b6a84046f7f48ca6ce2fce385d5",
+    "launchTx": "0x0b6bcc14ed6dea863afa3aa1dba425984d8754cc10a880258078039cd036b464",
+    "publish": false
+  },
+  {
+    "symbol": "BLOB",
+    "address": "0x547a2a9c5af6e4372ead794e80eaf3f42dbbaaac",
+    "quote": {
+      "symbol": "KNTQ",
+      "address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0"
+    },
+    "poolId": "0xc638eead649de5e701e1534549206483207aac6fc849e8c2203122ee349070de",
+    "launchTx": "0xef2d18445addda794b74605b3e92435ee26082b0cf82a4cd842e0b104feda499",
+    "publish": false
+  },
+  {
+    "symbol": "EACCAT",
+    "address": "0x32193afd14c53f12c45a4c04eca9f7ba98e3ec71",
+    "quote": {
+      "symbol": "HYPE",
+      "address": "0x0000000000000000000000000000000000000000"
+    },
+    "poolId": "0x35bd0e6a8b82e0e18b0381757d97ba01cde11a02740f006132dd40395ffc8ce2",
+    "launchTx": "0xe69565883dcf7ff890325eb1bf34bed5c281be88e89ffebdbdddd9837134a255",
+    "publish": false
+  }
+]

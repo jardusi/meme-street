@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="378 163 444 333" role="img" aria-label="Meme Street segmented bull">
+<defs><clipPath id="bull"><path d="M388 339 Q412 335 426 313 C441 290 451 253 461 236 Q466 226 478 219 L548 178 Q568 166 583 175 C610 185 630 206 655 223 L769 307 L768 288 L701 234 L757 218 L755 230 L746 243 L737 236 L725 239 L780 281 L784 335 L741 305 L747 383 L771 401 L783 447 L801 460 L812 487 L762 460 L752 423 L682 389 L671 343 L662 372 L593 339 L568 368 L600 398 L617 397 L629 411 L600 420 L528 366 L551 334 L513 312 L518 335 L499 361 L470 343 L446 341 L439 324 Q417 340 388 340 Z"/></clipPath>
+<pattern id="bars" patternUnits="userSpaceOnUse" x="375" y="170" width="211" height="80" fill="#ff5100">
+<rect width="69" height="16" rx="4"/><rect x="75" width="41" height="16" rx="4"/><rect x="122" width="83" height="16" rx="4"/>
+<rect x="-28" y="20" width="65" height="16" rx="4"/><rect x="43" y="20" width="75" height="16" rx="4"/><rect x="124" y="20" width="53" height="16" rx="4"/><rect x="183" y="20" width="65" height="16" rx="4"/>
+<rect x="-55" y="40" width="75" height="16" rx="4"/><rect x="26" y="40" width="50" height="16" rx="4"/><rect x="82" y="40" width="68" height="16" rx="4"/><rect x="156" y="40" width="75" height="16" rx="4"/>
+<rect x="-12" y="60" width="65" height="16" rx="4"/><rect x="59" y="60" width="32" height="16" rx="4"/><rect x="97" y="60" width="96" height="16" rx="4"/><rect x="199" y="60" width="65" height="16" rx="4"/>
+</pattern></defs>
+<rect x="378" y="163" width="444" height="333" clip-path="url(#bull)" fill="url(#bars)"/></svg>

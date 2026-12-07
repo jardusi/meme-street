@@ -1,0 +1,9 @@
+node_modules/
+artifacts/
+.env*
+*.pem
+*.key
+*.local.*
+*.log
+*.jsonl
+coverage/

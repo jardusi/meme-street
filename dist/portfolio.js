@@ -11,7 +11,7 @@ function portfolioPage(requestedTab){
   lastMessage=message;
  const options=tab==='Options',earn=tab==='Earn';
  const title=options?'Options positions':earn?'Your supplies':'Your borrows';
- const nav=products.map(n=>'<a href="#Portfolio/'+n+'" '+(n===tab?'aria-current="page"':'')+'>'+n+'</a>').join('');
+ const nav=products.map(n=>'<a href="/Portfolio/'+n+'" '+(n===tab?'aria-current="page"':'')+'>'+n+'</a>').join('');
 
   if(root?.querySelector(".portfolioRepayment"))return;
   const expanded=new Set(Array.from(root?.querySelectorAll('.healthTime[open]')||[],el=>el.dataset.market));
@@ -55,7 +55,7 @@ function portfolioPage(requestedTab){
    terminalTable(earn?['Asset','Supplied balance','Supply APR','Pool','Manage']:['Asset','Debt','Borrow APR','Collateral','Loan risk','Manage'],records,loading?skeleton:message||(earn?'No supplied assets.':'No outstanding loans.'));
   const activity=rows.flatMap(r=>(r.transactions||[]).map(t=>({...t,asset:r.asset}))).sort((a,b)=>b.time-a.time);
   const history='<section class="holdingCard"><h2>Transactions</h2>'+terminalTable(['Activity','Amount','Date','Txn link'],activity.map(t=>[t.name,qty(Number(t.amount)/1e18,t.asset),new Date(t.time*1000).toLocaleString(),elysiumTxnLink(t.hash)]),loading?skeleton:message||'No transactions yet.')+'</section>';
-  app.innerHTML='<section class="holdingPage" aria-label="Portfolio">'+stats(overall)+'<nav aria-label="Portfolio products" class="holdingTabs">'+nav+'</nav>'+(tab==='Transactions'?history:'<section class="holdingCard"><div class="holdingHeading"><h2>'+title+'</h2><a class="shiny-cta holdingCta" href="#'+tab+'"><span>'+(options?'Trade options':earn?'Supply assets':'Borrow assets')+'</span></a></div>'+detail+'</section>')+'</section>';
+  app.innerHTML='<section class="holdingPage" aria-label="Portfolio">'+stats(overall)+'<nav aria-label="Portfolio products" class="holdingTabs">'+nav+'</nav>'+(tab==='Transactions'?history:'<section class="holdingCard"><div class="holdingHeading"><h2>'+title+'</h2><a class="shiny-cta holdingCta" href="/'+tab+'"><span>'+(options?'Trade options':earn?'Supply assets':'Borrow assets')+'</span></a></div>'+detail+'</section>')+'</section>';
   root=app.querySelector('.holdingPage');
   root.querySelectorAll('.holdingTabs a').forEach(link=>link.onclick=e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;

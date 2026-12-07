@@ -36,7 +36,7 @@ function reserveSections(asset,borrow){
  const borrowButton=root.querySelector('#openLoan');
  const actions=document.createElement('div');actions.className='reserveActions';borrowButton.before(actions);
  const depositMarket=coins.includes(asset)?asset:(coins.includes(market)?market:coins[0]);
- actions.innerHTML='<a href="#Earn/'+depositMarket+'/'+asset+'">↓ &nbsp;Deposit</a>';actions.append(borrowButton);
+ actions.innerHTML='<a href="/Earn/'+depositMarket+'/'+asset+'">↓ &nbsp;Deposit</a>';actions.append(borrowButton);
  const metric=(name,value,note)=>'<div><small>'+name+'</small><strong>'+value+'</strong><small>'+note+'</small></div>';
  root.querySelector('.earnMetrics').insertAdjacentHTML('beforeend',metric('Utilization',fmt(r.debt/r.supply*100)+'%','Borrowed / supplied')+metric('Liquidity fee','0.00%','Reserve fee'));
  replaceSection('interest rates','<h2>Interest Rates</h2><p>Current supply and borrow interest rates for '+asset+' in this reserve.</p><div class="ratePanel historyPanel"><div><small>Supply APR</small><strong>4.20%</strong></div><div><small>Borrow APR</small><strong>6.00%</strong></div><svg viewBox="0 0 600 112" preserveAspectRatio="none" aria-label="Seven day supply and borrow interest rates"><path d="M0 20H600 M0 56H600 M0 92H600" stroke="#343434" stroke-dasharray="3 5"/>'+[4.2,6].map((rate,i)=>'<path transform="translate(0 '+(i?10:64)+')" d="'+Bklit.path(Array(7).fill(rate),600,28)+'" fill="none" stroke="'+(i?'#a89ff7':'#aaa')+'" stroke-width="2"/>').join('')+'</svg><small>7 days ago</small><small>Today</small></div>');

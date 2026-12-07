@@ -67,7 +67,7 @@ async function mountMainnetReserve(market, asset, borrowing=false,row=null,posit
       badge.src='icons/'+encodeURIComponent(paired)+(['HYPE','KNTQ'].includes(paired)?'.svg':'.png');
       badge.alt=badge.title=paired+' collateral';badge.hidden=false;
     }
-    const deposit=root.querySelector('a[href^="#Earn/"],a[href*="?view=Earn"]');
+    const deposit=root.querySelector('a[href^="/Earn/"]');
     if(entry&&deposit)deposit.href=routeURL('Earn/'+key);
     if (!entry||!direct) {
       appRoute.hash=borrowing?'Borrow':'Earn';

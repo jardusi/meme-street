@@ -47,7 +47,7 @@ npm run test:oracle
 
 The command compiles the Solidity contracts with the pinned compiler and runs the local Node test suite. It requires no wallet funding. The tests cover price verification, market identity, listing policy and lending logic. A passing suite establishes the behavior exercised by those tests and carries no audit assurance.
 
-Read the [lending guide](https://memestreet.cc/doc) or visit the [website](https://memestreet.cc). For local frontend development, serve the public files with `python -m http.server 8080 --directory dist`. Live balances and history depend on the deployed services.
+Read the [lending guide](https://memestreet.cc/doc) or visit the [website](https://memestreet.cc). For local frontend development, run `python serve.py` from the repository root and open [the local app](http://127.0.0.1:49677/). The preview supports direct navigation and refreshes, including [the LiquidV/HYPE reserve](http://127.0.0.1:49677/Earn/LiquidV/HYPE). When deploying, serve static files from `dist` and rewrite Portfolio, Earn, Borrow, Analytics, Options and Treasury paths and their descendants to `/index.html`. Serve the guide, privacy notice and disclosure from their own directories. Live balances and history depend on the deployed services.
 
 ## Contract interfaces package
 

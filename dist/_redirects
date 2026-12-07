@@ -1,0 +1,12 @@
+/Earn /index.html 200
+/Earn/* /index.html 200
+/Borrow /index.html 200
+/Borrow/* /index.html 200
+/Portfolio /index.html 200
+/Portfolio/* /index.html 200
+/Analytics /index.html 200
+/Analytics/* /index.html 200
+/Options /index.html 200
+/Options/* /index.html 200
+/Treasury /index.html 200
+/Treasury/* /index.html 200

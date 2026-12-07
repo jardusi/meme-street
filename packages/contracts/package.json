@@ -1,0 +1,16 @@
+{
+  "name": "@jardusi/meme-street-contracts",
+  "version": "0.1.0",
+  "description": "Meme Street lending contract ABIs and Elysium addresses",
+  "files": [
+    "*.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jardusi/meme-street.git",
+    "directory": "packages/contracts"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

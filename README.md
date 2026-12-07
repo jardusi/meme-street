@@ -1,10 +1,9 @@
-<img src="dist/icons/bull-loop.png" width="84" alt="Meme Street bull">
+![Meme Street banner](dist/charging-bull-halftone.png)
 
 # Meme Street
 
-[Website](https://memestreet.cc) · [@memestreetcc on X](https://x.com/memestreetcc)
-
-**Market factory on Elysium** · [0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D](https://elysium.kinetiq.xyz/address/0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D?tab=contract)
+<img src="docs/x.svg" width="16" alt="X">: [memestreetcc](https://x.com/memestreetcc)  
+🌐: [memestreet.cc](https://memestreet.cc)
 
 Meme Street is a lending app on Elysium. Suppliers deposit HYPE or KNTQ into individual pools. Borrowers pledge the memecoin accepted by a pool and draw its lending asset. Each pair keeps its own cash, collateral and debt. A HYPE deposit in the LiquidV market funds HYPE loans in that market.
 
@@ -12,13 +11,13 @@ Meme Street is a lending app on Elysium. Suppliers deposit HYPE or KNTQ into ind
 
 | Question | Source |
 | --- | --- |
-| How do I supply, borrow, repay and withdraw? | [User guide](dist/guide.html) |
+| How do I supply, borrow, repay and withdraw? | [User guide](https://memestreet.cc/doc) |
 | Which contracts does the app read? | [Public market registry](dist/elysium-markets.json) |
 | How are positions, interest and caps enforced? | [IsolatedMarket and MarketFactory](protocol/contracts/MarketFactory.sol) |
 | How does a pool get its price? | [SpotOracle](protocol/contracts/SpotOracle.sol) and [feed configuration](protocol/oracle/feeds.mjs) |
 | What happens to seized collateral? | [LiquidationSale](protocol/contracts/LiquidationSale.sol) |
 | Where do fees go? | [FeeReceiver](protocol/contracts/FeeReceiver.sol) |
-| Which assumptions matter to a lender? | [Risk disclosure](dist/disclosure.html) and [privacy notice](dist/privacy.html) |
+| Which assumptions matter to a lender? | [Risk disclosure](https://memestreet.cc/disclosure) and [privacy notice](https://memestreet.cc/privacy) |
 
 ## Follow one loan
 
@@ -48,8 +47,33 @@ npm run test:oracle
 
 The command compiles the Solidity contracts with the pinned compiler and runs the local Node test suite. It requires no wallet funding. The tests cover price verification, market identity, listing policy and lending logic. A passing suite establishes the behavior exercised by those tests and carries no audit assurance.
 
-To browse the guide and frontend, run `python -m http.server 8080 --directory dist` from the repository root. Open `http://localhost:8080/guide.html` for the guide or `http://localhost:8080/?view=Earn` for the app. The static server serves the interface. Live balances, historical charts and worker-backed data depend on the deployed services.
+Read the [lending guide](https://memestreet.cc/doc) or visit the [website](https://memestreet.cc). For local frontend development, serve the public files with `python -m http.server 8080 --directory dist`. Live balances and history depend on the deployed services.
+
+## Contract interfaces package
+
+The [contracts package](packages/contracts) includes JSON ABIs for the factory, isolated pools, oracle, fee receiver and liquidation executor, plus the public Elysium market registry. From a checkout, run `npm pack ./packages/contracts` to create an installable tarball for a wallet integration or dashboard.
 
 ## Public source scope
 
 This repository contains the frontend, Solidity contracts, local protocol tests and the supporting modules those tests exercise. Deployment credentials, operator configurations, transaction journals, wallet exports and runtime snapshots are excluded. The registry records public addresses. Upgradeable contracts can change implementation, so compare the implementation attached to the proxy in the explorer when reviewing a live market.
+
+## Elysium contracts
+
+| Contract | Explorer |
+| --- | --- |
+| Market factory | [0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D](https://elysium.kinetiq.xyz/address/0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D?tab=contract) |
+| Fee receiver | [0xE9a332663FcE17E0E862A5bf62DC4918D7e04d03](https://elysium.kinetiq.xyz/address/0xE9a332663FcE17E0E862A5bf62DC4918D7e04d03?tab=contract) |
+| Shared price oracle | [0xE5E98fDB7c7F7Ba0F8cF83041AbF9f28088c2519](https://elysium.kinetiq.xyz/address/0xE5E98fDB7c7F7Ba0F8cF83041AbF9f28088c2519?tab=contract) |
+| MONTRA/KNTQ lending pool | [0xB2d70158ca57CbBc25cC2f3e8D862Bb8Aa281400](https://elysium.kinetiq.xyz/address/0xB2d70158ca57CbBc25cC2f3e8D862Bb8Aa281400?tab=contract) |
+| MONTRA/KNTQ liquidation executor | [0xa46971446ABAf0288EE7DCFA234dc73aA74393D5](https://elysium.kinetiq.xyz/address/0xa46971446ABAf0288EE7DCFA234dc73aA74393D5?tab=contract) |
+| LiquidV/HYPE lending pool | [0x2B6a5448F5F6DE28e9468b0C9C84BB7EFACCB9BD](https://elysium.kinetiq.xyz/address/0x2B6a5448F5F6DE28e9468b0C9C84BB7EFACCB9BD?tab=contract) |
+| LiquidV/HYPE liquidation executor | [0x4EDFba670777b1c000EAF9E2d84AA61E636b70a0](https://elysium.kinetiq.xyz/address/0x4EDFba670777b1c000EAF9E2d84AA61E636b70a0?tab=contract) |
+| Factory implementation (deployment record) | [0xFD7504809e8FcDB31612De19dc4c2ea871C6a76c](https://elysium.kinetiq.xyz/address/0xFD7504809e8FcDB31612De19dc4c2ea871C6a76c?tab=contract) |
+| Pool implementation (deployment record) | [0x235485762C80d8Fe35508Aa87535D2951e453381](https://elysium.kinetiq.xyz/address/0x235485762C80d8Fe35508Aa87535D2951e453381?tab=contract) |
+| Oracle implementation (deployment record) | [0xABb630896C7C8232F7E397790F6bf67567f4734c](https://elysium.kinetiq.xyz/address/0xABb630896C7C8232F7E397790F6bf67567f4734c?tab=contract) |
+| Fee receiver implementation (deployment record) | [0x6F80004CE0d1CC841b643C2121585a4EDD354cD8](https://elysium.kinetiq.xyz/address/0x6F80004CE0d1CC841b643C2121585a4EDD354cD8?tab=contract) |
+| MONTRA collateral token | [0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327](https://elysium.kinetiq.xyz/address/0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327?tab=contract) |
+| LiquidV collateral token | [0xd12609Ddb1CD18280C7C14fB2CB5091CFEa37f2D](https://elysium.kinetiq.xyz/address/0xd12609Ddb1CD18280C7C14fB2CB5091CFEa37f2D?tab=contract) |
+| KNTQ lending token | [0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0](https://elysium.kinetiq.xyz/address/0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0?tab=contract) |
+
+HYPE is the native asset. Implementation links identify recorded builds. The explorer’s proxy tab shows the current implementation after upgrades.

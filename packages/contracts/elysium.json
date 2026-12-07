@@ -1,0 +1,35 @@
+{
+  "factory": "0x545368bf6784e6De223A5DB6a2654cBe4F6CA60D",
+  "feeReceiver": {
+    "address": "0xE9a332663FcE17E0E862A5bf62DC4918D7e04d03",
+    "block": 18787729
+  },
+  "markets": {
+    "MONTRA/KNTQ": {
+      "market": "0xB2d70158ca57CbBc25cC2f3e8D862Bb8Aa281400",
+      "asset": "0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0",
+      "collateral": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
+      "fromBlock": 18787755,
+      "executor": "0xa46971446ABAf0288EE7DCFA234dc73aA74393D5",
+      "oracleBinding": {
+        "oracle": "0xE5E98fDB7c7F7Ba0F8cF83041AbF9f28088c2519",
+        "sourceId": "0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d",
+        "block": 18789497,
+        "since": 1796594012
+      }
+    },
+    "LiquidV/HYPE": {
+      "market": "0x2B6a5448F5F6DE28e9468b0C9C84BB7EFACCB9BD",
+      "asset": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+      "collateral": "0xd12609Ddb1CD18280C7C14fB2CB5091CFEa37f2D",
+      "fromBlock": 18789584,
+      "executor": "0x4EDFba670777b1c000EAF9E2d84AA61E636b70a0",
+      "oracleBinding": {
+        "oracle": "0xE5E98fDB7c7F7Ba0F8cF83041AbF9f28088c2519",
+        "sourceId": "0xf8fd4b7062bba1c01d8d981e982cc80a8598a787280ce0c4ef08fee659a5217a",
+        "block": 18789607,
+        "since": 1796594024
+      }
+    }
+  }
+}

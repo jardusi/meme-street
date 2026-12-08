@@ -1,4 +1,4 @@
-![Meme Street banner](dist/charging-bull-halftone.png)
+![Use your memecoins as collateral. Borrow HYPE or KNTQ against your memecoins without selling them. Deposit assets to earn interest.](docs/homepage-banner.png)
 
 # Meme Street
 

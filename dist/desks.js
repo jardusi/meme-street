@@ -324,8 +324,8 @@ function reservePage(m){
 
 function homePage(){
  document.title='Meme Street | Elysium memecoin markets';
- const tiles=[['Borrow','Borrow','Planned markets will let you borrow HYPE or KNTQ against eligible top 5 Montra tokens. Repay the loan and interest to unlock your tokens. A drop in collateral value can trigger liquidation.'],['Earn','Lend','Supply stablecoins or one of the top 5 Montra tokens to a lending pool. Borrowers pay interest on what they use, and your deposit earns a share.'],['Options','Options','Trade calls and puts on the top 5 Montra tokens. A call pays out when the index finishes above the strike. A put pays out below the strike. Each contract covers 1,000 tokens.']];
- app.innerHTML='<section class="hero"><div><h1>More markets for<br>your memecoins.</h1><p>You don’t need to exit your bluechip token position to trade new runners. Borrow against or lend the top 5 Montra bluechip tokens. Options are coming soon.</p><div class="heroActions"><a class="shiny-cta" href="/Earn"><span>Open app</span></a><button type="button" class="shiny-cta light" data-learn="Docs"><span>Doc</span></button></div></div></section><section class="productBento" aria-label="Products">'+tiles.map(([route,title,description])=>route==='Options'?'<section class="productTile productOptions" style="grid-column:1/-1;min-height:0;padding:24px"><h2>Options</h2><p>Coming soon</p></section>':'<a class="productTile product'+route+'" href="/'+route+'"><div class="productCopy"><h2>'+title+'</h2><p>'+description+'</p></div>'+productArt(route)+'</a>').join('')+'</section>';
+ const tiles=[['Borrow','Borrow','Planned markets will let you borrow HYPE or KNTQ against eligible top 5 Montra tokens. Repay the loan and interest to unlock your tokens. A drop in collateral value can trigger liquidation.'],['Earn','Lend','Deposit HYPE or KNTQ into a lending pool to earn a share of the interest borrowers pay. Borrowers use eligible memecoins as collateral.'],['Options','Options','Trade calls and puts on the top 5 Montra tokens. A call pays out when the index finishes above the strike. A put pays out below the strike. Each contract covers 1,000 tokens.']];
+ app.innerHTML='<section class="hero"><div>'+landingHeadline()+'<div class="heroActions"><a class="shiny-cta" href="/Earn"><span>Open app</span></a><button type="button" class="shiny-cta light" data-learn="Docs"><span>Doc</span></button></div></div></section><section class="productBento" aria-label="Products">'+tiles.map(([route,title,description])=>route==='Options'?'<section class="productTile productOptions" style="grid-column:1/-1;min-height:0;padding:24px"><h2>Options</h2><p>Coming soon</p></section>':'<a class="productTile product'+route+'" href="/'+route+'"><div class="productCopy"><h2>'+title+'</h2><p>'+description+'</p></div>'+productArt(route)+'</a>').join('')+'</section>';
  app.insertAdjacentHTML('beforeend',ecosystemSection());
 }
 function earnDetail(m) {
@@ -496,3 +496,37 @@ new MutationObserver(records => {
   }
 }).observe(document.body, {childList:true, subtree:true});
 mountPageDropdowns(document);
+function landingHeadline(){
+ const icon = symbol => '<img alt="" src="/icons/'+symbol+(['HYPE','KNTQ'].includes(symbol)?'.svg':'.png')+'">'
+ function pill(label,images,extra){
+   return '<span class="heroPill '+extra+'"><span>'+label+'</span><span aria-hidden="true">'+images+'</span></span>'
+ }
+ const coins=['MONTRA','LiquidV','UNSEEN','BLOB','YTR']
+ requestAnimationFrame(refreshHeroCoins)
+ return '<h1>Use your '+pill('memecoins',coins.map(icon).join(''),'coinPill')+'<br>as collateral</h1>'+
+   '<p>Borrow <b>'+icon('HYPE')+' HYPE</b> or <b>'+icon('KNTQ')+' KNTQ</b> against your memecoins without selling them. Deposit '+pill('assets',icon('HYPE')+icon('KNTQ'),'assetPill')+' to earn interest.</p>'
+}
+async function refreshHeroCoins(){
+ const strip=document.querySelector('.coinPill span:last-child')
+ if(!strip)return
+ try{
+  const response=await fetch('https://montralaunch.com/api/tokens?sort=mcap&limit=5',{signal:AbortSignal.timeout(8000)})
+  if(!response.ok)return
+  const {tokens}=await response.json()
+  if(tokens.length!==5)return
+  const images=await Promise.all(tokens.map(async token=>{
+   const image=new Image()
+   image.alt=''
+   image.title=token.symbol
+   image.referrerPolicy='no-referrer'
+   const url=new URL(token.imageUrl)
+   if(url.protocol!=='https:')throw Error('Invalid token image')
+   image.src=url.href
+   await image.decode()
+   return image
+  }))
+  strip.replaceChildren(...images)
+ }catch{
+  // Keep the bundled ranking when a token image or the indexer is unavailable.
+ }
+}

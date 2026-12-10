@@ -33,6 +33,8 @@ The ranking worker follows Montra’s top five. It tracks how long each token st
 
 Reporters sign observations for a particular feed. The oracle checks the signatures and the report’s validity before a pool can use its price. A price displayed in the interface can outlive a report’s on-chain validity. The [oracle tests](protocol/oracle/verifier.test.mjs) show what the verifier accepts.
 
+Use the fee receiver proxy for payments. The [upgrade record](protocol/recovery-deployment.json) identifies the implementation. The owner can recover protocol deposits as liquidity becomes available. Only the owner can send recovered principal to the configured treasury. This requires a nonzero treasury address and preserves pending pool allocations.
+
 The fee receiver accounts for treasury and pool funding separately. Half of an incoming fee is allocated to the treasury. The intended equal division of the pool half gives 25% of the original receipt to HYPE pools and 25% to KNTQ pools. Allocation records a claim on the funds. A later distribution transaction performs any required swap and supplies the pool. See the receiver’s configuration and distribution functions for the applicable route and limits.
 
 ## Explore the source locally
@@ -73,7 +75,7 @@ This repository contains the frontend, Solidity contracts, local protocol tests 
 | Factory implementation (deployment record) | [0xFD7504809e8FcDB31612De19dc4c2ea871C6a76c](https://elysium.kinetiq.xyz/address/0xFD7504809e8FcDB31612De19dc4c2ea871C6a76c?tab=contract) |
 | Pool implementation (deployment record) | [0x235485762C80d8Fe35508Aa87535D2951e453381](https://elysium.kinetiq.xyz/address/0x235485762C80d8Fe35508Aa87535D2951e453381?tab=contract) |
 | Oracle implementation (deployment record) | [0xABb630896C7C8232F7E397790F6bf67567f4734c](https://elysium.kinetiq.xyz/address/0xABb630896C7C8232F7E397790F6bf67567f4734c?tab=contract) |
-| Fee receiver implementation (deployment record) | [0x6F80004CE0d1CC841b643C2121585a4EDD354cD8](https://elysium.kinetiq.xyz/address/0x6F80004CE0d1CC841b643C2121585a4EDD354cD8?tab=contract) |
+| Fee receiver implementation | [0x3Fcac510a1dc58Cc77C23ebb6bca7A7c6714539A](https://elysium.kinetiq.xyz/address/0x3Fcac510a1dc58Cc77C23ebb6bca7A7c6714539A?tab=contract) |
 | MONTRA collateral token | [0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327](https://elysium.kinetiq.xyz/address/0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327?tab=contract) |
 | LiquidV collateral token | [0xd12609Ddb1CD18280C7C14fB2CB5091CFEa37f2D](https://elysium.kinetiq.xyz/address/0xd12609Ddb1CD18280C7C14fB2CB5091CFEa37f2D?tab=contract) |
 | KNTQ lending token | [0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0](https://elysium.kinetiq.xyz/address/0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0?tab=contract) |

@@ -1,0 +1,7 @@
+{
+  "proxy": "0xE9a332663FcE17E0E862A5bf62DC4918D7e04d03",
+  "codeHash": "0x955598c7fa835ae5d4edab833b3ba8747db29ae6dc10c78cb709b2f56778f4e4",
+  "implementation": "0x3Fcac510a1dc58Cc77C23ebb6bca7A7c6714539A",
+  "deploy": "0xe13cb2183607aae27696b3ab4a8474a4b7087f83586f6be8339117ef1b72b3c0",
+  "upgrade": "0x102fabe14f8f9d3bd48ce455e885f40ff32d77522bc4aec1b5eae76c55d9f380"
+}

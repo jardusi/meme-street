@@ -139,6 +139,22 @@ contract FeeReceiver is Ownable2StepUpgradeable,UUPSUpgradeable,ReentrancyGuard 
         }else IERC20(asset).safeTransfer(destination,amount);
         emit TreasuryPaid(destination,asset,amount);
     }
+    event RecoveredPaid(Source indexed source,address indexed asset,address indexed destination,uint256 amount);
+
+    // recover() increases available alone. Fresh pool allocations increase both
+    // counters, so reserving pending protects every undistributed fee.
+    function withdrawRecovered(Source source,address asset,uint256 amount) external onlyOwner nonReentrant {
+        address destination=treasury;
+        require(destination!=address(0) && amount>0 && (asset==HYPE || asset==kntq));
+        uint256 funds=available[source][asset];
+        require(amount<=funds && funds-amount>=pending[source][asset],"exceeds recovered funds");
+        available[source][asset]=funds-amount;
+        if(asset==HYPE){
+            (bool ok,)=payable(destination).call{value:amount}("");
+            require(ok);
+        }else IERC20(asset).safeTransfer(destination,amount);
+        emit RecoveredPaid(source,asset,destination,amount);
+    }
     function allocate(Source source,address asset,uint256 amount) private {
         uint256 treasuryShare=amount/2;
         if(amount%2!=0){

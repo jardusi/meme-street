@@ -1,3 +1,4 @@
+import {renameSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import { Contract, JsonRpcProvider, Wallet, getAddress } from 'ethers';
 import { readFileSync,writeFileSync,unlinkSync,existsSync } from 'node:fs';
@@ -53,27 +54,62 @@ export async function start(env,once=false){
  async function tick(c){
   const {m}=c, head=await p.getBlock('latest');
   check(head&&head.number>=c.fromBlock,'Invalid deployment block');
-  if(c.last&&(await p.getBlock(c.last.number))?.hash!==c.last.hash)c.next=c.fromBlock;
+  const checkpoint='scan-'+c.market+'.local.json';
+  if((!once||env.USE_FORK_CHECKPOINT)&&!c.last&&existsSync(checkpoint)){
+   const saved=JSON.parse(readFileSync(checkpoint));
+   if(saved.from===c.fromBlock&&saved.number<=head.number){
+    c.last=saved;c.next=saved.number+1;c.wallets=new Set(saved.wallets.map(getAddress));
+   }
+  }
+  if(c.last&&(await p.getBlock(c.last.number))?.hash!==c.last.hash){c.next=c.fromBlock;c.wallets.clear()}
   const tag={blockTag:head.number};
-  const read=(name,args=[])=>m[name](...args,tag);
-  for(const [field,key] of Object.entries({collateralToken:'collateral',debtToken:'debt',priceOracle:'oracle',oraclePool:'poolId'}))
-   check((await read(field)).toLowerCase()===c[key].toLowerCase(),'Market configuration mismatch');
-  for(let i=c.next;i<=head.number;i+=1000){
-   const events=await m.queryFilter(m.filters.Borrowed(),i,Math.min(head.number,i+999));
+  const read=async(name,args=[])=>{
+   const result=await m[name](...args,tag);
+   if(name==='outstanding'&&result===0n)c.wallets.delete(args[0]);
+   return result;
+  };
+  for(let i=c.next;i<=head.number;i+=10000){
+   const events=await m.queryFilter(m.filters.Borrowed(),i,Math.min(head.number,i+9999));
    for(const e of events)c.wallets.add(e.args.borrower);
   }
   check((await p.getBlock(head.number)).hash===head.hash,'Chain changed during scan');
   c.last=head;c.next=head.number+1;
+  if(!once){
+   writeFileSync(checkpoint+'.tmp',JSON.stringify({from:c.fromBlock,number:head.number,hash:head.hash,wallets:[...c.wallets]}));
+   renameSync(checkpoint+'.tmp',checkpoint);
+  }
   const isNative=a=>a.toLowerCase()===native;
   const unit=async a=>isNative(a)?W:10n**await new Contract(a,token,p).decimals(tag);
   const oracle=new Contract(c.oracle,abi('contracts_SpotOracle_sol_SpotOracle'),p);
   await sweep({wallets:c.wallets,read,cap:BigInt(c.maxRepay),onError:once?undefined:logError,
-   valuation:async pledged=>pledged*await oracle.liquidationPrice(c.poolId,c.collateral,c.debt,tag)/await unit(c.collateral)*await unit(c.debt)/W,
+   valuation:async pledged=>{
+  for(const [field,key] of Object.entries({collateralToken:'collateral',debtToken:'debt',priceOracle:'oracle',oraclePool:'poolId'}))
+   check((await read(field)).toLowerCase()===c[key].toLowerCase(),'Market configuration mismatch');
+    return pledged*await oracle.liquidationPrice(c.poolId,c.collateral,c.debt,tag)/await unit(c.collateral)*await unit(c.debt)/W},
    submit:async(who,maximum,floor)=>{
     console.log('Eligible',c.market,who,String(maximum),String(floor));
     if(!live)return;
-    const sale=new Contract(getAddress(c.executor),abi('contracts_LiquidationSale_sol_LiquidationSale'),wallet);
+    const sale=new Contract(getAddress(c.executor),abi(c.fundedSale?'contracts_CollateralSale_sol_CollateralSale':'contracts_LiquidationSale_sol_LiquidationSale'),wallet);
     check(await sale.market()===c.market && await sale.operator()===wallet.address && await sale.manager()===getAddress(c.manager),'Wrong sale executor');
+    let tx;
+    if(c.fundedSale){
+     // Try smaller fills when the DEX cannot cover the complete sale.
+     let args,gasLimit;
+     for(let n=maximum,attempt=0;n>0n&&attempt<6;n/=2n,attempt++){
+      const candidate=[who,n,head.timestamp+60];
+      try{
+       await sale.execute.staticCall(...candidate);
+       gasLimit=(await sale.execute.estimateGas(...candidate))*125n/100n;
+       args=candidate;break;
+      }catch(e){if(e.code!=='CALL_EXCEPTION')throw e}
+     }
+     check(args,'No executable collateral sale');
+     const fees=await p.getFeeData();
+     const maxPriorityFeePerGas=1000000n,maxFeePerGas=fees.maxFeePerGas??fees.gasPrice;
+     check(maxFeePerGas>0n&&maxFeePerGas*gasLimit<=gasCap,'Execution gas ceiling exceeded');
+     check(await p.getBalance(wallet.address)>=maxFeePerGas*gasLimit,'Insufficient gas');
+     tx=await wallet.populateTransaction({...await sale.execute.populateTransaction(...args),type:2,gasLimit,maxFeePerGas,maxPriorityFeePerGas});
+    }else{
     check(typeof c.minProfit==='string' && BigInt(c.minProfit)>0n,'Missing minimum profit');
     const value=isNative(c.debt)?maximum:0n;
     if(!value){
@@ -90,7 +126,8 @@ export async function start(env,once=false){
      await sale.execute.staticCall(...args);
     }
     check(await p.getBalance(wallet.address)>=value+gasCap,'Insufficient HYPE');
-    const tx=await wallet.populateTransaction({...await sale.execute.populateTransaction(...args),type:0,gasLimit,gasPrice});
+    tx=await wallet.populateTransaction({...await sale.execute.populateTransaction(...args),type:0,gasLimit,gasPrice});
+    }
     const raw=await wallet.signTransaction(tx);
     const {keccak256}=await import('ethers');
     try{

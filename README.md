@@ -15,7 +15,7 @@ Meme Street is a lending app on Elysium. Suppliers deposit HYPE or KNTQ into ind
 | Which contracts does the app read? | [Public market registry](dist/elysium-markets.json) |
 | How are positions, interest and caps enforced? | [IsolatedMarket and MarketFactory](protocol/contracts/MarketFactory.sol) |
 | How does a pool get its price? | [SpotOracle](protocol/contracts/SpotOracle.sol) and [feed configuration](protocol/oracle/feeds.mjs) |
-| What happens to seized collateral? | [LiquidationSale](protocol/contracts/LiquidationSale.sol) |
+| What happens to seized collateral? | [CollateralSale](protocol/contracts/CollateralSale.sol) |
 | Where do fees go? | [FeeReceiver](protocol/contracts/FeeReceiver.sol) |
 | Which assumptions matter to a lender? | [Risk disclosure](https://memestreet.cc/disclosure) and [privacy notice](https://memestreet.cc/privacy) |
 
@@ -25,7 +25,7 @@ Meme Street is a lending app on Elysium. Suppliers deposit HYPE or KNTQ into ind
 2. A borrower pledges collateral. With price expressed in units of the borrowed asset, collateral value equals pledged quantity × oracle price. The initial loan-to-value ratio determines the borrowing allowance. Existing debt, available cash and the remaining pool debt cap also constrain a new draw.
 3. Interest accrues while the loan is open. Utilization relates borrowed assets to supplied assets. The rate model uses utilization to set the borrow APR. Suppliers earn a share of interest and the protocol takes its configured share.
 4. Health factor equals collateral value × liquidation threshold ÷ outstanding debt. For example, collateral worth 10 HYPE, a 50% threshold and 4 HYPE debt give a health factor of 1.25. These figures illustrate the calculation. Read the live pool for its current parameters.
-5. If health falls below 1, a liquidator can repay eligible debt in exchange for collateral. A borrower can repay voluntarily and release eligible collateral. Repaying reduces debt. Releasing collateral reduces what backs the remaining debt.
+5. The automated worker sells collateral and repays eligible debt in one transaction. Unused seized tokens return to the borrower. Insufficient swap proceeds revert the transaction. Direct liquidation remains available. If health falls below 1, a liquidator can repay eligible debt in exchange for collateral. A borrower can repay voluntarily and release eligible collateral. Repaying reduces debt. Releasing collateral reduces what backs the remaining debt.
 
 ## Listings, prices and fees
 
@@ -65,9 +65,9 @@ This repository contains the frontend, Solidity contracts, local protocol tests 
 | Fee receiver | [0xE9a332663FcE17E0E862A5bf62DC4918D7e04d03](https://elysium.kinetiq.xyz/address/0xE9a332663FcE17E0E862A5bf62DC4918D7e04d03?tab=contract) |
 | Shared price oracle | [0xE5E98fDB7c7F7Ba0F8cF83041AbF9f28088c2519](https://elysium.kinetiq.xyz/address/0xE5E98fDB7c7F7Ba0F8cF83041AbF9f28088c2519?tab=contract) |
 | MONTRA/KNTQ lending pool | [0xB2d70158ca57CbBc25cC2f3e8D862Bb8Aa281400](https://elysium.kinetiq.xyz/address/0xB2d70158ca57CbBc25cC2f3e8D862Bb8Aa281400?tab=contract) |
-| MONTRA/KNTQ liquidation executor | [0xa46971446ABAf0288EE7DCFA234dc73aA74393D5](https://elysium.kinetiq.xyz/address/0xa46971446ABAf0288EE7DCFA234dc73aA74393D5?tab=contract) |
+| MONTRA/KNTQ liquidation executor | [0x767307f823A0402e24324E9053e931139a881838](https://elysium.kinetiq.xyz/address/0x767307f823A0402e24324E9053e931139a881838?tab=contract) |
 | LiquidV/HYPE lending pool | [0x2B6a5448F5F6DE28e9468b0C9C84BB7EFACCB9BD](https://elysium.kinetiq.xyz/address/0x2B6a5448F5F6DE28e9468b0C9C84BB7EFACCB9BD?tab=contract) |
-| LiquidV/HYPE liquidation executor | [0x4EDFba670777b1c000EAF9E2d84AA61E636b70a0](https://elysium.kinetiq.xyz/address/0x4EDFba670777b1c000EAF9E2d84AA61E636b70a0?tab=contract) |
+| LiquidV/HYPE liquidation executor | [0xDc14A87b72f62f8eF19571cdC20a9a87f3b2414F](https://elysium.kinetiq.xyz/address/0xDc14A87b72f62f8eF19571cdC20a9a87f3b2414F?tab=contract) |
 | Factory implementation (deployment record) | [0xFD7504809e8FcDB31612De19dc4c2ea871C6a76c](https://elysium.kinetiq.xyz/address/0xFD7504809e8FcDB31612De19dc4c2ea871C6a76c?tab=contract) |
 | Pool implementation (deployment record) | [0x235485762C80d8Fe35508Aa87535D2951e453381](https://elysium.kinetiq.xyz/address/0x235485762C80d8Fe35508Aa87535D2951e453381?tab=contract) |
 | Oracle implementation (deployment record) | [0xABb630896C7C8232F7E397790F6bf67567f4734c](https://elysium.kinetiq.xyz/address/0xABb630896C7C8232F7E397790F6bf67567f4734c?tab=contract) |
